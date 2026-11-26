@@ -134,7 +134,7 @@ def build_pptx_pdf() -> Path:
     except Exception:
         pass
 
-    # Fallback: render all slides from PPTX into clean HTML cards + charts
+    # Fallback: render all slides from PPTX into styled 16:9 HTML cards + charts + tables
     prs = Presentation(str(pptx_path))
     chart_map = {
         7: ROOT / "reports" / "charts" / "by_content_type.png",
@@ -144,25 +144,34 @@ def build_pptx_pdf() -> Path:
         11: ROOT / "reports" / "charts" / "day_hour_heatmap.png",
     }
 
-    cards = ["<h1>Part 4: PowerPoint Presentation Slides (12 Slides)</h1>"]
+    cards = ["<h1>Part 4: PowerPoint Presentation Slides (12 Slides — 16:9 Executive Deck)</h1>"]
     for idx, slide in enumerate(prs.slides, start=1):
-        title = slide.shapes.title.text if slide.shapes.title else f"Slide {idx}"
         texts = []
+        tables_html = []
         for shape in slide.shapes:
-            if shape == slide.shapes.title:
-                continue
-            if shape.has_text_frame:
+            if shape.has_table:
+                tbl = shape.table
+                t_rows = []
+                for r_i, row in enumerate(tbl.rows):
+                    tag = "th" if r_i == 0 else "td"
+                    cells = "".join(f"<{tag}>{c.text.strip()}</{tag}>" for c in row.cells)
+                    t_rows.append(f"<tr>{cells}</tr>")
+                tables_html.append(f"<table>{''.join(t_rows)}</table>")
+            elif shape.has_text_frame:
                 for p in shape.text_frame.paragraphs:
                     t = p.text.strip()
-                    if t:
+                    if t and not t.startswith("Project 24: Social Media Engagement Analysis  |"):
                         texts.append(t)
+        title = texts[0] if texts else f"Slide {idx}"
+        body_items = texts[1:]
         img_html = ""
         if idx in chart_map and chart_map[idx].exists():
             img_html = f"<img class='slide-img' src='{chart_map[idx].resolve().as_uri()}'/>"
-        bullets_html = "".join(f"<li>{t}</li>" for t in texts)
+        bullets_html = "".join(f"<li>{t}</li>" for t in body_items)
         cards.append(
-            f"<div class='slide-card'><div class='slide-title'>Slide {idx}: {title}</div>"
-            f"{img_html}<ul>{bullets_html}</ul></div>"
+            f"<div class='slide-card' style='border-top:4px solid #2563eb;'>"
+            f"<div class='slide-title' style='background:#0f172a;color:#fff;padding:8px 12px;border-radius:4px;'>Slide {idx}: {title}</div>"
+            f"{''.join(tables_html)}{img_html}<ul>{bullets_html}</ul></div>"
         )
 
     html_path = TMP_DIR / "part4_pptx.html"
