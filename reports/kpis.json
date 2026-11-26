@@ -1,0 +1,18 @@
+{
+  "total_posts_cleaned": 1500,
+  "deleted_posts": 30,
+  "active_posts": 1470,
+  "zero_view_active_posts": 33,
+  "viral_outlier_posts": 40,
+  "total_views": 15184009,
+  "total_engagements": 885255,
+  "avg_engagement_rate_pct": 5.18,
+  "weighted_engagement_rate_pct": 5.83,
+  "top_content_type": "Short Video",
+  "top_content_type_eng_rate_pct": 6.66,
+  "top_platform": "Instagram",
+  "top_platform_eng_rate_pct": 5.28,
+  "top_region_by_views": "Latin America",
+  "best_posting_hour": 20,
+  "best_posting_day": "Tue"
+}

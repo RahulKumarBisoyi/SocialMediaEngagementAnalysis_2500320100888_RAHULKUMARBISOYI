@@ -1,0 +1,7 @@
+test_case,status,details
+no_duplicate_keys,PASS,Duplicate PKs = 0
+no_missing_required_fields,PASS,Null cells = 0
+valid_value_ranges,PASS,Out-of-range values = 0
+python_equals_sql_totals,PASS,"Views=15184009/15184009, Eng=885255/885255"
+referential_integrity,PASS,Orphan FKs = 0
+sample_10_posts_engagement_rate,PASS,Verified 10 posts; max diff = 0.000000

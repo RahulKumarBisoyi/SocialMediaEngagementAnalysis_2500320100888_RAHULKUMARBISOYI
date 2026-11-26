@@ -1,0 +1,31 @@
+creator_id,creator_name,platform,primary_category,region,follower_count
+CR001,Creator_01,YouTube,Fitness,Asia-Pacific,375852
+CR002,Creator_02,Instagram,Finance,North America,594275
+CR003,Creator_03,YouTube,Tech,Asia-Pacific,829400
+CR004,Creator_04,LinkedIn,Fitness,Asia-Pacific,669224
+CR005,Creator_05,LinkedIn,Tech,Latin America,385576
+CR006,Creator_06,LinkedIn,Education,North America,788116
+CR007,Creator_07,X,Fitness,Europe,700233
+CR008,Creator_08,LinkedIn,Entertainment,Europe,197016
+CR009,Creator_09,YouTube,Entertainment,Latin America,58925
+CR010,Creator_10,X,Finance,Europe,538756
+CR011,Creator_11,YOUTUBE,Fitness,Asia-Pacific,304574
+CR012,Creator_12,YouTube,Finance,Europe,759687
+CR013,Creator_13,LinkedIn,Fitness,Latin America,169469
+CR014,Creator_14, instagram ,Entertainment,Europe,42014
+CR015,Creator_15,LinkedIn,Tech,Asia-Pacific,582176
+CR016,Creator_16,X,Fitness,Europe,822545
+CR017,Creator_17, instagram ,Education,Latin America,318038
+CR018,Creator_18, youtube ,Entertainment,Latin America,165103
+CR019,Creator_19,Instagram,Tech,Asia-Pacific,406970
+CR020,Creator_20,Instagram,Education,Asia-Pacific,570992
+CR021,Creator_21,X,Entertainment,North America,708613
+CR022,Creator_22,LinkedIn,Fitness,North America,268949
+CR023,Creator_23,X,Finance,Europe,685025
+CR024,Creator_24,X,Education,Latin America,248637
+CR025,Creator_25,YOUTUBE,Fitness,Asia-Pacific,123090
+CR026,Creator_26,X,Tech,Latin America,11221
+CR027,Creator_27,X,Fitness,Latin America,566798
+CR028,Creator_28,Instagram,Fitness,Europe,664716
+CR029,Creator_29,LinkedIn,Entertainment,Asia-Pacific,485586
+CR030,Creator_30,YouTube,Tech,North America,101777

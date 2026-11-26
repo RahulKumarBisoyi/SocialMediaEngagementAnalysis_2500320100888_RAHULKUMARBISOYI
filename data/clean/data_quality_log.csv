@@ -1,0 +1,13 @@
+issue,rule_applied,rows_affected
+Inconsistent platform casing/whitespace,Trim and map to canonical platform names,5
+Inconsistent content_type casing/whitespace,Trim and apply title case,1
+Duplicate post_id rows,Drop duplicate post_id keeping first occurrence,18
+Deleted posts with inconsistent status text,Flag deleted posts as is_deleted=1 (retained for auditability),30
+Missing likes,Impute missing likes with 0,20
+Missing comments,Impute missing comments with 0,15
+Missing post_hour,Impute missing post_hour with median (14),10
+Out-of-range post_hour (<0 or >23),Replace out-of-range post_hour with median (14),12
+Negative views,Clamp negative views to 0,8
+Negative likes,Clamp negative likes to 0,10
+Zero-view posts (division by zero),Set engagement_rate=0.0 when views==0,33
+Extreme viral outlier posts,"Flag views > Q3 + 3*IQR (33,920) as is_viral_outlier=1",40

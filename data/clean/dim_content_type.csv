@@ -1,0 +1,6 @@
+content_type_id,content_type,format_group
+CT01,Short Video,Video
+CT02,Long Video,Video
+CT03,Carousel,Visual
+CT04,Static Image,Visual
+CT05,Text Post,Text
